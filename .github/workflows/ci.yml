@@ -24,3 +24,37 @@ jobs:
       # Enfin, lancer les tests unitaires
       - name: Tests unitaires
         run: mvn -B test
+
+  tests-integration:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_DB: mediatheque
+          POSTGRES_USER: mediatheque
+          POSTGRES_PASSWORD: mediatheque
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      # Le runner démarre vide : il faut d'abord y récupérer le code du dépôt
+      - uses: actions/checkout@v7
+
+      # Puis installer le JDK
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Enfin, lancer les tests unitaires
+      - name: Tests unitaires
+        run: mvn -B -DskipUTs verify
+        env:
+          MEDIATHEQUE_DB_URL: jdbc:postgresql://postgres:5432/mediatheque
+          MEDIATHEQUE_DB_USER: mediatheque
+          MEDIATHEQUE_DB_PASSWORD: mediatheque
