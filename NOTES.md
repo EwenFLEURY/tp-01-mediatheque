@@ -16,8 +16,14 @@
 
 Il faut renommer le fichier penalites.properties en Penalites.properties pour corriger le problème d'erreur des pipelines.
  
+## MED-103
 
+Les tests échouchaientt les lundi et dimanche parce que la méthode premierJourDOuverture() fait en sorte qu'on ne puisse rendre un livre le Dimanche ou le Lundi (car la médiathèque est fermée) et du coup décale à mardi le jour de rendu du livre.
 
+| L'emprunt a lieu le… | Date de retour calculée par le service | Date attendue par le test | Vert ou rouge ? |
+|---|---|---|---|
+| jeudi 26 novembre 2026 | jeudi 17 décembre 2026 | jeudi 17 décembre 2026 | Vert |
+| lundi 23 novembre 2026 | mardi 15 décembre 2026 | lundi 14 décembre 2026 | Rouge |
 
 
 
