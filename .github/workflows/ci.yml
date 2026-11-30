@@ -55,6 +55,6 @@ jobs:
       - name: Tests unitaires
         run: mvn -B -DskipUTs verify
         env:
-          MEDIATHEQUE_DB_URL: jdbc:postgresql://postgres:5432/mediatheque
+          MEDIATHEQUE_DB_URL: jdbc:postgresql://localhost:5432/mediatheque
           MEDIATHEQUE_DB_USER: mediatheque
           MEDIATHEQUE_DB_PASSWORD: mediatheque
