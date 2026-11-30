@@ -24,11 +24,11 @@ Les tests échouchaientt les lundi et dimanche parce que la méthode premierJour
 |---|---|---|---|
 | jeudi 26 novembre 2026 | jeudi 17 décembre 2026 | jeudi 17 décembre 2026 | Vert |
 | lundi 23 novembre 2026 | mardi 15 décembre 2026 | lundi 14 décembre 2026 | Rouge |
+ 
+## MED-104
 
-
-
-
-
+On test avec une vrai base de données PostgreSQL pour se rapprocher au maximum possible des vrai conditions de production.
+Si la variable MEDIATHEQUE_DB_URL n'existe pas alors tout les test d'intégration seront skip.
 
 
 
